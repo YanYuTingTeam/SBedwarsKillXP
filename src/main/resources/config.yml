@@ -1,0 +1,25 @@
+# ============================================================
+#  SBedwarsKillXP - 击杀掠夺经验提示
+#  适配: ScreamingBedwars + SBedwarsAddon + SBedwarsXP
+#  作者: NanChi765  (原作者: 暗淡 / LinMoyu)
+# ============================================================
+
+# 触发全体播报的门槛: 一次掠夺的经验 >= 这个数才会全服播报
+# 设成 0 表示每次击杀都播报
+golbal: 2000
+
+# 掠夺比例(0-100): 从被杀玩家身上拿走多少百分比的经验
+# 100 = 全部掠夺, 50 = 拿走一半
+steal-percent: 50
+
+# 击杀提示(留空则不发送), 可用变量: {bwprefix} {killer} {victim} {xp}
+message: "&b{bwprefix} &f{killer} &f击杀了 &f{victim} &f并掠夺了 &b{xp} &f经验!!"
+
+# 是否给击杀者发送 Title 提示
+title-enabled: true
+# 可用变量: {xp}
+title: "&a+{xp} &f经验"
+subtitle: ""
+
+# 掠夺时的音效(1.12 用 ENTITY_EXPERIENCE_ORB_PICKUP, 1.8 用 ORB_PICKUP)
+sound: ENTITY_EXPERIENCE_ORB_PICKUP

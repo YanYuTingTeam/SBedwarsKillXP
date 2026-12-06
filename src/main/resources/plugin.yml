@@ -1,0 +1,20 @@
+name: SBedwarsKillXP
+main: cn.mcyyt.sbedwarskillxp.Main
+version: ${version}
+authors: [NanChi765]
+description: Kill XP Addon for ScreamingBedwars - Visit mc.mcyyt.cn for more info
+website: mc.mcyyt.cn
+softdepend: [BedWars, SBedwarsAddon, SBedwarsXP, PlaceholderAPI]
+commands:
+  killxpreload:
+    description: 重新加载 SBedwarsKillXP 配置
+    usage: /killxpreload
+    aliases: [kxpreload, sbedwarskillxp]
+  kp:
+    description: 开关击杀经验提示(Title)
+    usage: /kp
+    aliases: [killxp]
+permissions:
+  sbedwarskillxp.reload:
+    description: 允许重载配置
+    default: op
