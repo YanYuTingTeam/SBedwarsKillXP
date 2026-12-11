@@ -7,6 +7,7 @@ import io.github.bedwarsrel.events.BedwarsPlayerJoinedEvent;
 import io.github.bedwarsrel.events.BedwarsPlayerKilledEvent;
 import io.github.bedwarsrel.events.BedwarsPlayerLeaveEvent;
 import io.github.bedwarsrel.game.Game;
+import io.github.bedwarsrel.game.Team;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.Command;
@@ -182,10 +183,22 @@ public class Main extends JavaPlugin implements Listener {
             if (stolen >= golbal) {
                 String message = getConfig().getString("message", "");
                 if (message != null && !message.isEmpty()) {
+                    Team killerTeam = game.getPlayerTeam(killer);
+                    Team victimTeam = game.getPlayerTeam(victim);
+                    String killerColor = (killerTeam != null && killerTeam.getChatColor() != null)
+                            ? killerTeam.getChatColor().toString() : "§f";
+                    String victimColor = (victimTeam != null && victimTeam.getChatColor() != null)
+                            ? victimTeam.getChatColor().toString() : "§f";
+                    String killerTeamName = killerTeam != null ? killerTeam.getName() : "";
+                    String victimTeamName = victimTeam != null ? victimTeam.getName() : "";
                     String rendered = color(message
                             .replace("{bwprefix}", bwPrefix)
-                            .replace("{killer}", killer.getName())
-                            .replace("{victim}", victim.getName())
+                            .replace("{killer_color}", killerColor)
+                            .replace("{victim_color}", victimColor)
+                            .replace("{killer_team}", killerTeamName)
+                            .replace("{victim_team}", victimTeamName)
+                            .replace("{killer}", killerColor + killer.getName())
+                            .replace("{victim}", victimColor + victim.getName())
                             .replace("{xp}", stolen + ""));
                     List<Player> players = game.getPlayers();
                     if (players != null) {

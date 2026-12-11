@@ -17,9 +17,9 @@ message: "&b{bwprefix} &f{killer} &f击杀了 &f{victim} &f并掠夺了 &b{xp} &
 
 # 是否给击杀者发送 Title 提示
 title-enabled: true
-# 可用变量: {xp}
-title: "&a+{xp} &f经验"
-subtitle: ""
+# 可用变量: {xp} (原版 KillXp 使用副标题显示，非粗体)
+title: ""
+subtitle: "&f经验&f+&a{xp}"
 
 # 掠夺时的音效(1.12 用 ENTITY_EXPERIENCE_ORB_PICKUP, 1.8 用 ORB_PICKUP)
 sound: ENTITY_EXPERIENCE_ORB_PICKUP
